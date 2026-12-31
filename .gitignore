@@ -1,0 +1,14 @@
+.aistudio/
+node_modules/
+build/
+dist/
+coverage/
+.playwright-cli/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+public/assets/aistudio/
+
+package-lock.backup.json
