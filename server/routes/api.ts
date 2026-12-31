@@ -307,7 +307,15 @@ export function createApiRouter(): Router {
               }
             ),
           ]);
-
+console.log('[GitHub preview]', repo.name, {
+  status: pageRes.status,
+  httpStatus: pageRes.status === 'fulfilled'
+    ? pageRes.value.status
+    : undefined,
+  error: pageRes.status === 'rejected'
+    ? String(pageRes.reason)
+    : undefined,
+});
           if (pageRes.status === 'fulfilled' && pageRes.value.ok) {
             const pageHtml = await readResponseTextWithLimit(
               pageRes.value,
