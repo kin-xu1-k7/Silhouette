@@ -1,6 +1,13 @@
+
 # Kingshuk Majee — Portfolio
 
 Personal portfolio website for Kingshuk Majee, bringing together Computer Science projects, live GitHub and LeetCode activity, a photography and artwork archive, and contact details in a responsive single-page application.
+
+## Live Preview
+
+[**Visit Live Portfolio**](https://kingshuk-portfolio-o81u.onrender.com)
+
+![Portfolio Dashboard](./dashboard.png)
 
 ## Features
 
@@ -29,45 +36,46 @@ Personal portfolio website for Kingshuk Majee, bringing together Computer Scienc
 
 ```text
 .
-├── .github/workflows/ci.yml      # npm ci, audit, type-check, unit tests, and production build
+├── .github/workflows/ci.yml
 ├── public/
 │   ├── assets/
-│   │   ├── pdf/                  # Portfolio photography & backdrop assets
-│   │   └── profile_avatar.jpg    # ID card profile image
-│   ├── favicon.svg               # Branded KM SVG favicon
-│   ├── robots.txt                # Search crawler rules (overridden dynamically when APP_URL is set)
-│   └── sitemap.xml               # Sitemap (overridden dynamically when APP_URL is set)
+│   │   ├── pdf/
+│   │   └── profile_avatar.jpg
+│   ├── favicon.svg
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── server/
-│   ├── config.ts                 # Environment validation, cache TTLs, rate limits, upstream caps
-│   ├── static.ts                 # Tiered static caching & runtime APP_URL SEO injection
+│   ├── config.ts
+│   ├── static.ts
 │   ├── middleware/
-│   │   ├── rateLimit.ts          # Bounded per-IP API rate limiter
-│   │   └── securityHeaders.ts    # Production CSP, HSTS, and browser hardening headers
+│   │   ├── rateLimit.ts
+│   │   └── securityHeaders.ts
 │   ├── routes/
-│   │   └── api.ts                # Read-only /api/* proxy routes with validation & byte limits
+│   │   └── api.ts
 │   └── utils/
-│       ├── cache.ts              # Bounded TTL Map cache
-│       ├── cache.test.ts         # Unit tests for TtlCache
-│       ├── security.ts           # URL/username validation, HTML sanitizers, streaming read caps
-│       └── security.test.ts      # Unit tests for security helpers
+│       ├── cache.ts
+│       ├── cache.test.ts
+│       ├── security.ts
+│       └── security.test.ts
 ├── src/
-│   ├── components/               # Section, gallery, modal, and interactive UI modules
-│   ├── data/portfolioData.ts     # Profile copy, coding handles, skills, and gallery fallbacks
+│   ├── components/
+│   ├── data/portfolioData.ts
 │   ├── hooks/
-│   │   └── useDialogFocus.ts     # Accessible modal focus trapping & restoration
+│   │   └── useDialogFocus.ts
 │   ├── utils/
-│   │   ├── dataCache.ts          # Deduplicated in-memory API prefetch & cache
-│   │   ├── portfolioLogic.ts     # Pure helpers for streaks, captions, dates, and LeetCode grid
-│   │   └── portfolioLogic.test.ts # Unit tests for portfolio logic helpers
-│   ├── App.tsx                   # App shell, semantic landmarks, scroll stacking, lazy modals
-│   ├── index.css                 # Tailwind v4 styles, keyframes, responsive overrides
-│   └── main.tsx                  # React root entry point
-├── .env.example                  # Optional runtime configuration template
-├── index.html                    # Metadata, fonts, preconnects, JSON-LD, noscript fallback
-├── render.yaml                   # Render Web Service deployment blueprint
-├── server.ts                     # Express composition entry point & graceful shutdown
-├── tsconfig.json                 # TypeScript configuration
-└── vite.config.ts                # Vite production build & manual chunk splitting
+│   │   ├── dataCache.ts
+│   │   ├── portfolioLogic.ts
+│   │   └── portfolioLogic.test.ts
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── dashboard.png
+├── .env.example
+├── index.html
+├── render.yaml
+├── server.ts
+├── tsconfig.json
+└── vite.config.ts
 ```
 
 ## Prerequisites
@@ -103,13 +111,13 @@ Personal portfolio website for Kingshuk Majee, bringing together Computer Scienc
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Starts Express with Vite middleware for local development (`tsx server.ts`) |
-| `npm run lint` | Runs TypeScript type-checking (`tsc --noEmit`) |
-| `npm test` | Runs unit tests for server security, cache, and shared portfolio helpers |
-| `npm run build` | Builds the optimized production client bundle (`NODE_ENV=production vite build`) |
-| `npm start` | Starts the server directly with Node.js 22 native TypeScript support (`node server.ts`) |
+| `npm run dev` | Starts Express with Vite middleware for local development |
+| `npm run lint` | Runs TypeScript type-checking |
+| `npm test` | Runs unit tests for server security, cache, and portfolio helpers |
+| `npm run build` | Builds the optimized production client bundle |
+| `npm start` | Starts the server directly with Node.js 22 native TypeScript support |
 | `npm run preview` | Previews the built `dist/` folder with Vite |
-| `npm run clean` | Removes build and coverage output (`dist/`, `coverage/`) |
+| `npm run clean` | Removes build and coverage output |
 
 ## Caching & Performance
 
@@ -124,7 +132,9 @@ Personal portfolio website for Kingshuk Majee, bringing together Computer Scienc
 
 ## Deployment
 
-Because the app includes an Express backend (`server.ts`) to proxy GitHub, LeetCode, and Pinterest requests without browser CORS issues, **Render Web Service** (free tier) is the recommended host. **Note**: Render free-tier web services sleep after idle periods and experience a brief cold start on the next incoming request.
+Because the app includes an Express backend (`server.ts`) to proxy GitHub, LeetCode, and Pinterest requests without browser CORS issues, **Render Web Service** (free tier) is the recommended host.
+
+**Note**: Render free-tier web services sleep after idle periods and experience a brief cold start on the next incoming request.
 
 Before deploying:
 
@@ -141,9 +151,4 @@ Before deploying:
 - No secrets or API keys are hardcoded or bundled into the client.
 - `server/middleware/securityHeaders.ts` sets `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, HSTS in production, and a strict production `Content-Security-Policy` (`script-src 'self'`).
 - `server/routes/api.ts` restricts `/api/*` to read-only `GET`/`HEAD` requests (`405` otherwise), validates usernames with strict allowlist patterns, caps upstream response bytes and timeouts during streaming reads, validates parsed GitHub/Pinterest URLs against hostname allowlists, and returns JSON `404` responses without stack traces.
-- `server/middleware/rateLimit.ts` enforces a bounded in-memory per-IP rate limit (`60 req/min` on `/api/*`, skipping `/api/health`). For multi-instance horizontal scaling, replace this with a shared store such as Redis.
-- The contact form generates a client-side `mailto:` draft rather than storing or relaying user messages through an unauthenticated endpoint.
-
-## License
-
-MIT — see [LICENSE](./LICENSE).
+- `server/middleware/rateLimit.ts
