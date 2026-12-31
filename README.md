@@ -133,22 +133,3 @@ Personal portfolio website for Kingshuk Majee, bringing together Computer Scienc
 ## Deployment
 
 Because the app includes an Express backend (`server.ts`) to proxy GitHub, LeetCode, and Pinterest requests without browser CORS issues, **Render Web Service** (free tier) is the recommended host.
-
-**Note**: Render free-tier web services sleep after idle periods and experience a brief cold start on the next incoming request.
-
-Before deploying:
-
-1. Replace `YOUR_DOMAIN_HERE` in `public/robots.txt`, `public/sitemap.xml`, and `.env.example` with your real production domain, **or** set `APP_URL=https://your-domain.com` in the environment so `server/static.ts` injects the canonical URL, OpenGraph URLs, `robots.txt`, and `sitemap.xml` dynamically at runtime.
-2. Deploy using the included `render.yaml` blueprint or configure:
-   - **Build command**: `npm ci && npm run build`
-   - **Start command**: `NODE_ENV=production node server.ts`
-   - **Health check path**: `/api/health`
-3. Set `NODE_ENV=production` and optionally `APP_URL=https://your-domain.com` (and `PORT`, which Render supplies automatically).
-4. **Optional GitHub rate-limit token**: Unauthenticated requests to `api.github.com` are limited to 60 requests/hour per shared IP. When exhausted, `/api/github/:username/pinned` automatically falls back to a 24-hour stale cache, then to GitHub profile HTML scraping (`source: "html-fallback"`), and finally to an empty graceful `200` payload (`rateLimited: true`) instead of a `502`. To raise the server-side quota to 5,000 requests/hour, create a **fine-grained personal access token** with **Public Repositories (read-only)** access and set it strictly as a server-side environment variable named `GITHUB_TOKEN` (never prefix with `VITE_` and never expose it to the frontend).
-
-## Security Notes
-
-- No secrets or API keys are hardcoded or bundled into the client.
-- `server/middleware/securityHeaders.ts` sets `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, HSTS in production, and a strict production `Content-Security-Policy` (`script-src 'self'`).
-- `server/routes/api.ts` restricts `/api/*` to read-only `GET`/`HEAD` requests (`405` otherwise), validates usernames with strict allowlist patterns, caps upstream response bytes and timeouts during streaming reads, validates parsed GitHub/Pinterest URLs against hostname allowlists, and returns JSON `404` responses without stack traces.
-- `server/middleware/rateLimit.ts
