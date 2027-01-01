@@ -18,7 +18,7 @@ Personal portfolio website for Kingshuk Majee, bringing together Computer Scienc
 - **Live Skills & Coding Activity**: Interactive GitHub contribution heatmap with month filtering, sliding pinned repository banner, and LeetCode problem-solving summary.
 - **Studio & Infinite Gallery**: Monochrome Charminar banner leading into an interactive 3D concave gallery wall powered by live Pinterest RSS feeds with local progressive JPEG fallbacks.
 - **Contact Form**: Client-side validated inquiry form generating a pre-filled `mailto:` draft with zero unauthenticated mail relays.
-- **Custom Social Sharing Preview**: Dedicated Open Graph image (`og-image.png`) and metadata for rich link previews across supported platforms, including LinkedIn, WhatsApp, Discord, and X.
+- **Custom Social Sharing Preview**: Dedicated Open Graph image (`og-image.png`) and Open Graph/Twitter Card metadata for branded link previews across supported platforms, including LinkedIn, WhatsApp, Discord, and X.
 
 ## Tech Stack
 
@@ -135,6 +135,11 @@ Personal portfolio website for Kingshuk Majee, bringing together Computer Scienc
 
 Because the app includes an Express backend (`server.ts`) to proxy GitHub, LeetCode, and Pinterest requests without browser CORS issues, **Render Web Service** (free tier) is the recommended host.
 
-Live deployment: https://kingshuk-portfolio-o81u.onrender.com
+**Live deployment:** https://kingshuk-portfolio-o81u.onrender.com
 
-Social sharing previews are configured through Open Graph and Twitter Card metadata in `index.html`, using the publicly accessible `/og-image.png` asset.
+Social sharing previews are configured through Open Graph and Twitter Card metadata in `index.html`.
+
+- **Preview image:** `public/og-image.png`
+- **Image URL:** `https://kingshuk-portfolio-o81u.onrender.com/og-image.png`
+- **Preview title:** `Kingshuk Majee — Portfolio`
+- **Image dimensions:** `1200 × 630 px`
