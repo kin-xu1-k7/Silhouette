@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: only light;
   --pdf-emerald: #015c50;
   --pdf-cream: #f9ffd7;
   --pdf-ochre: #ca8643;
