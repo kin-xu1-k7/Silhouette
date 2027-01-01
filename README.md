@@ -1,19 +1,19 @@
 # Kingshuk Majee — Portfolio
 
-Personal portfolio website for Kingshuk Majee, bringing together Computer Science projects, live GitHub and LeetCode activity, a photography and artwork archive, and contact details in a responsive single-page application.
+An interactive personal portfolio bringing together Computer Science projects, live GitHub and LeetCode activity, photography, artwork, and personal information. Designed as an immersive, responsive experience that reflects both my technical work and creative interests.
 
 ## Live Preview
 
-[**Visit Live Portfolio**](https://kingshuk-portfolio-o81u.onrender.com)
+**[Visit Live Portfolio](https://silhouette-zeta.vercel.app)**
 
 ![Portfolio Dashboard](./dashboard.png)
 
 ## Features
 
-- **Editorial Intro & Hero**: Fast first-visit greeting transition (`নমস্কার` → `नमस्ते` → `Hello` → `KM`) shown once per browser session, with a visible **Skip** button, `Escape`/`Enter`/`Space` keyboard bypass, `?autostart=1` skip parameter, and instant bypass for `prefers-reduced-motion`.
+- **Editorial Intro & Hero**: Fast first-visit greeting transition (`নমস্কার` → `नमस्ते` → `Hello` → `KM`) shown once per browser session, with a visible Skip button, keyboard bypass, `?autostart=1` skip parameter, and instant bypass for `prefers-reduced-motion`.
 - **Interactive Sketch Portrait**: Client-side graphite and cross-hatched charcoal sketch filter revealed beneath a drafting-pencil spotlight on desktop pointer hover.
 - **Responsive Narrative & Works Sections**: Sticky card-deck transitions across desktop, tablet, laptop, mobile portrait, and mobile landscape viewports, with reduced-motion support and explicit image dimensions.
-- **Swinging Lanyard ID Card**: Spring-damper drag/fling physics, 3D cursor tilt sheen, and a click-to-flip back face with LinkedIn and GitHub links. Idle motion pauses when hidden or on low-power/coarse-pointer devices.
+- **Swinging Lanyard ID Card**: Spring-damper drag/fling physics, 3D cursor tilt sheen, and a click-to-flip back face with LinkedIn and GitHub links.
 - **3D Project Carousel & Photo Globe**: Lazy-loaded 3D cylindrical carousel of pinned GitHub repository templates and a 3D Fibonacci sphere of public Pinterest pins (`@kinxuk`) with keyboard-trapped detail modals.
 - **Live Skills & Coding Activity**: Interactive GitHub contribution heatmap with month filtering, sliding pinned repository banner, and LeetCode problem-solving summary.
 - **Studio & Infinite Gallery**: Monochrome Charminar banner leading into an interactive 3D concave gallery wall powered by live Pinterest RSS feeds with local progressive JPEG fallbacks.
@@ -23,19 +23,25 @@ Personal portfolio website for Kingshuk Majee, bringing together Computer Scienc
 ## Tech Stack
 
 - **Frontend**: React 19, TypeScript, Vite 8, Tailwind CSS v4, Lucide React
-- **Backend**: Node.js 22+, Express 4 (modular proxy, caching, rate limiting, security headers, and static SPA serving)
+- **Backend**: Node.js 22+, Express 4, deployed as a Vercel serverless function
+- **Backend Features**: Modular API routes, caching, rate limiting, security headers
 - **Testing**: Node's built-in test runner (`node:test` via `tsx --test`)
-- **Live Data Proxies**:
-  - `GET /api/health` — Lightweight server health check (`no-store`)
-  - `GET /api/github/:username` — GitHub contribution calendar proxy
-  - `GET /api/github/:username/pinned` — Pinned GitHub repositories, preview images, and language breakdown
-  - `GET /api/leetcode/:username` — LeetCode submission stats and calendar
-  - `GET /api/pinterest/:username` — Public Pinterest RSS feed parser with deduplication
+- **Deployment**: Vercel (frontend and backend)
+
+### Live Data APIs
+
+- `GET /api/health` — Lightweight server health check
+- `GET /api/github/:username` — GitHub contribution calendar proxy
+- `GET /api/github/:username/pinned` — Pinned GitHub repositories, preview images, and language breakdown
+- `GET /api/leetcode/:username` — LeetCode submission stats and calendar
+- `GET /api/pinterest/:username` — Public Pinterest RSS feed parser with deduplication
 
 ## Project Structure
 
 ```text
 .
+├── api/
+│   └── index.ts
 ├── .github/workflows/ci.yml
 ├── public/
 │   ├── assets/
@@ -73,6 +79,9 @@ Personal portfolio website for Kingshuk Majee, bringing together Computer Scienc
 ├── dashboard.png
 ├── .env.example
 ├── index.html
+├── package.json
+├── package-lock.json
+├── vercel.json
 ├── render.yaml
 ├── server.ts
 ├── tsconfig.json
@@ -82,7 +91,7 @@ Personal portfolio website for Kingshuk Majee, bringing together Computer Scienc
 ## Prerequisites
 
 - Node.js `22+`
-- `npm`
+- npm
 
 ## Getting Started
 
@@ -122,24 +131,35 @@ Personal portfolio website for Kingshuk Majee, bringing together Computer Scienc
 
 ## Caching & Performance
 
-- **Static Asset Headers** (`server/static.ts`):
-  - Hashed JS/CSS/font bundles under `/assets/`: `public, max-age=31536000, immutable`
+- **Static Asset Delivery**:
+  - Hashed JS/CSS/font bundles: `public, max-age=31536000, immutable`
   - Unversioned images and media: `public, max-age=86400, stale-while-revalidate=604800`
   - `favicon.svg`, `robots.txt`, and `sitemap.xml`: `public, max-age=3600`
   - `index.html`: `no-cache`
-  - `/api/health` and JSON API `404` responses: `no-store`
+  - `/api/health` and JSON API 404 responses: `no-store`
 - **Code Splitting**: Heavy 3D modals (`ProjectsCarousel3DModal` and `PinterestGlobe3DModal`) are lazy-loaded, and React/Lucide are split into dedicated vendor chunks.
-- **Asset Note**: Existing images are progressive JPEGs/PNGs (~1.5 MB total in `public/assets/`) with `loading="lazy"` and explicit `width`/`height` attributes. Compression in production is handled at the host CDN edge (e.g., Render).
+- **Asset Optimization**: Existing progressive JPEGs and PNGs total approximately 1.5 MB in `public/assets/`, with lazy loading and explicit image dimensions. Production assets are delivered through Vercel's CDN.
 
 ## Deployment
 
-Because the app includes an Express backend (`server.ts`) to proxy GitHub, LeetCode, and Pinterest requests without browser CORS issues, **Render Web Service** (free tier) is the recommended host.
+The application is deployed on **Vercel**, with the React frontend served through Vercel's CDN and the Express API exposed through a serverless function.
 
-**Live deployment:** https://kingshuk-portfolio-o81u.onrender.com
+**Live deployment:** https://silhouette-zeta.vercel.app
+
+### Vercel Configuration
+
+- Production branch: `vercel-deploy`
+- Frontend build output: `dist/`
+- Backend entry point: `api/index.ts`
+- API routing: configured through `vercel.json`
+
+The original Render deployment configuration (`render.yaml` and `server.ts`) is retained separately. The Vercel deployment uses the `vercel-deploy` branch, keeping the existing Render deployment workflow isolated.
+
+### Social Sharing Preview
 
 Social sharing previews are configured through Open Graph and Twitter Card metadata in `index.html`.
 
 - **Preview image:** `public/og-image.png`
-- **Image URL:** `https://kingshuk-portfolio-o81u.onrender.com/og-image.png`
+- **Image URL:** `https://silhouette-zeta.vercel.app/og-image.png`
 - **Preview title:** `Kingshuk Majee — Portfolio`
 - **Image dimensions:** `1200 × 630 px`
