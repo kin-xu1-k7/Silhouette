@@ -4,7 +4,7 @@ Personal portfolio website for Kingshuk Majee, bringing together Computer Scienc
 
 ## Live Preview
 
-[**Visit Live Portfolio**](https://kingshuk-portfolio-o81u.onrender.com)
+[**Visit Live Portfolio**](https://silhouette-zeta.vercel.app)
 
 ![Portfolio Dashboard](./dashboard.png)
 
@@ -129,17 +129,21 @@ Personal portfolio website for Kingshuk Majee, bringing together Computer Scienc
   - `index.html`: `no-cache`
   - `/api/health` and JSON API `404` responses: `no-store`
 - **Code Splitting**: Heavy 3D modals (`ProjectsCarousel3DModal` and `PinterestGlobe3DModal`) are lazy-loaded, and React/Lucide are split into dedicated vendor chunks.
-- **Asset Note**: Existing images are progressive JPEGs/PNGs (~1.5 MB total in `public/assets/`) with `loading="lazy"` and explicit `width`/`height` attributes. Compression in production is handled at the host CDN edge (e.g., Render).
+- **Asset Note**: Existing images are progressive JPEGs/PNGs (~1.5 MB total in `public/assets/`) with `loading="lazy"` and explicit `width`/`height` attributes. Production assets are delivered through the hosting platform's CDN.
 
 ## Deployment
 
-Because the app includes an Express backend (`server.ts`) to proxy GitHub, LeetCode, and Pinterest requests without browser CORS issues, **Render Web Service** (free tier) is the recommended host.
+The portfolio is deployed on **Vercel**, with the React frontend delivered through Vercel's CDN and the Express API running as a serverless function.
 
-**Live deployment:** https://kingshuk-portfolio-o81u.onrender.com
+**Primary live deployment:** https://silhouette-zeta.vercel.app
+
+The Vercel deployment uses the dedicated `vercel-deploy` branch. The original Render deployment and its configuration are retained separately on `main`.
+
+**Render deployment:** https://kingshuk-portfolio-o81u.onrender.com
 
 Social sharing previews are configured through Open Graph and Twitter Card metadata in `index.html`.
 
 - **Preview image:** `public/og-image.png`
-- **Image URL:** `https://kingshuk-portfolio-o81u.onrender.com/og-image.png`
+- **Image URL:** https://silhouette-zeta.vercel.app/og-image.png
 - **Preview title:** `Kingshuk Majee — Portfolio`
 - **Image dimensions:** `1200 × 630 px`
